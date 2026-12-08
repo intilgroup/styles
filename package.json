@@ -1,6 +1,6 @@
 {
     "name": "@intilgroup/styles",
-    "version": "0.0.29",
+    "version": "0.0.30",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/intilgroup/styles.git"
@@ -8,6 +8,7 @@
     "files": [
         "common.css",
         "table.css",
+        "account.css",
         "favicon.svg",
         "logo.svg",
         "fonts"

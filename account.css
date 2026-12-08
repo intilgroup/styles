@@ -1,0 +1,61 @@
+/*
+ * The account page's shell: the header, side panel and content arrangement the other Signals
+ * applications wear, so that moving between them is not moving between two different products.
+ *
+ * Worn by the account pages each Signals login serves, the central one and every tenant's, whose
+ * documents load nothing else at the document level, which is why the body rules below can be
+ * written without fighting another stylesheet.
+ */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+
+    > header > intil-header {
+        height: 4em;
+    }
+
+    > main {
+        flex: 1 1 auto;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(12em, 1fr) 4fr;
+
+        > section.content {
+            padding: 1.5em 3em;
+            overflow: auto;
+
+            view-transition-name: content;
+        }
+    }
+
+    /* The band the other Signals applications' footers are: the same height, white on black. */
+    > footer {
+        min-height: 4em;
+        display: flex;
+        align-items: center;
+        padding: 0 2em;
+        background-color: var(--intil-black);
+        color: white;
+        font-size: 0.875em;
+
+        /* The footer element, whichever the page wears, takes the band's width. */
+        > * {
+            flex: 1 1 auto;
+        }
+    }
+}
+
+/* The root is never captured: during page-navigation view transitions only section.content is
+   snapshotted and cross-faded, while the header, side panel and footer stay live. */
+:root {
+    view-transition-name: none;
+}
+
+/* Until the first page has rendered there is nothing in the content section but empty space, and a
+   panel sliding in beside it reads as the page having finished. */
+body.loading > main > section.content {
+    visibility: hidden;
+}
